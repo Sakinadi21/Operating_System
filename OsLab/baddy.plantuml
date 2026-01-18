@@ -1,0 +1,90 @@
+@startuml baddy
+left to right direction
+
+actor Patient
+actor Doctor
+actor Admin
+actor "Emergency Service" as ES
+
+rectangle AIDLINE {
+
+  (Register) as UC_Register
+  (Login) as UC_Login
+  (Manage Profile) as UC_Profile
+  (Update Medical History) as UC_Medical
+  (Update Mental Health Record) as UC_Mental
+  (View Medical History) as UC_ViewHistory
+  (Search Doctor) as UC_SearchDoctor
+  (Make Appointment) as UC_MakeAppt
+  (Reschedule Appointment) as UC_Reschedule
+  (Cancel Appointment) as UC_Cancel
+  (View Appointment Status) as UC_Status
+  (Upload Medical Reports) as UC_Upload
+  (Ask Drug Suggestions) as UC_AskDrug
+  (View Prescribed Medicines) as UC_ViewDrugs
+  (Locate Hospital) as UC_Hospital
+  (Locate Medicine Shop) as UC_Pharmacy
+  (Emergency Service Request) as UC_Emergency
+  (Ambulance Request) as UC_Ambulance
+  (View Notifications) as UC_Notify
+
+  (Doctor Registration) as UC_DocReg
+  (Doctor Login) as UC_DocLogin
+  (View Appointments) as UC_ViewAppt
+  (Access Patient Medical History) as UC_AccessHistory
+  (Update Diagnosis & Prescription) as UC_Diagnosis
+  (Approve Medical Info Requests) as UC_Approve
+  (Provide Drug Recommendations) as UC_DrugRec
+  (Update Availability Schedule) as UC_Schedule
+
+  (Manage Users & Roles) as UC_ManageUsers
+  (Emergency Service Coordination) as UC_EmergencyCoord
+}
+
+' Actor associations
+Patient -- UC_Register
+Patient -- UC_Login
+Patient -- UC_Profile
+Patient -- UC_Medical
+Patient -- UC_Mental
+Patient -- UC_ViewHistory
+Patient -- UC_SearchDoctor
+Patient -- UC_MakeAppt
+Patient -- UC_ViewDrugs
+Patient -- UC_Hospital
+Patient -- UC_Pharmacy
+Patient -- UC_Notify
+Patient -- UC_Emergency
+
+Doctor -- UC_DocReg
+Doctor -- UC_DocLogin
+Doctor -- UC_ViewAppt
+Doctor -- UC_AccessHistory
+Doctor -- UC_Diagnosis
+Doctor -- UC_Approve
+Doctor -- UC_DrugRec
+Doctor -- UC_Schedule
+
+Admin -- UC_ManageUsers
+Admin -- UC_EmergencyCoord
+ES -- UC_EmergencyCoord
+
+' <<include>> relationships
+UC_Profile ..> UC_Login : <<include>>
+UC_Medical ..> UC_Login : <<include>>
+UC_Mental ..> UC_Login : <<include>>
+UC_ViewHistory ..> UC_Login : <<include>>
+UC_MakeAppt ..> UC_SearchDoctor : <<include>>
+UC_ViewAppt ..> UC_DocLogin : <<include>>
+UC_Diagnosis ..> UC_AccessHistory : <<include>>
+UC_EmergencyCoord ..> UC_Emergency : <<include>>
+
+' <<extend>> relationships
+UC_Reschedule ..> UC_MakeAppt : <<extend>>
+UC_Cancel ..> UC_MakeAppt : <<extend>>
+UC_Upload ..> UC_Medical : <<extend>>
+UC_AskDrug ..> UC_ViewHistory : <<extend>>
+UC_Ambulance ..> UC_Emergency : <<extend>>
+UC_ViewDrugs ..> UC_DrugRec : <<extend>>
+
+@enduml

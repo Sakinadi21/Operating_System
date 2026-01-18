@@ -1,0 +1,91 @@
+@startuml state
+' --------- Layout Settings ----------
+skinparam dpi 120
+skinparam state {
+  FontSize 10
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam ArrowFontSize 9
+skinparam ArrowColor Black
+
+title AIDLINE - State Diagram (Valid & Compact)
+
+[*] --> Account_Not_Created
+Account_Not_Created --> Account_Created : Create Account
+Account_Created --> Authenticated : Login
+Authenticated --> Account_Created : Logout
+
+' ---------------- Roles ----------------
+Authenticated --> Patient_Active
+Authenticated --> Doctor_Active
+Authenticated --> Pharmacy_Active
+Authenticated --> Admin_Active
+
+' -------------- Patient ----------------
+state Patient_Active {
+  [*] --> Idle
+  Idle --> Search : Search Patient/Doctor/Hospital
+  Idle --> Locate : Locate Hospitals & Pharmacies
+  Idle --> Book_Appointment
+  Book_Appointment --> Payment : Payment Process
+  Payment --> Appointment_Pending
+  Appointment_Pending --> Online_Consultation
+  Idle --> Add_Medical_History
+  Online_Consultation --> View_Prescription
+  Idle --> Request_Medicine
+  Request_Medicine --> Order_Pending
+  Idle --> Reschedule_Appointment
+  Idle --> Cancel_Appointment
+  Idle --> Emergency_Request
+}
+
+' -------------- Doctor ----------------
+state Doctor_Active {
+  [*] --> Idle
+  Idle --> Update_Availability
+  Idle --> Approve_Appointment
+  Approve_Appointment --> Appointment_Confirmed
+  Idle --> Reject_Appointment
+  Reject_Appointment --> Appointment_Cancelled
+  Idle --> Online_Consultation
+  Online_Consultation --> Generate_Prescription
+  Idle --> Drug_Recommendation
+  Idle --> Generate_Report
+}
+
+' -------------- Pharmacy ----------------
+state Pharmacy_Active {
+  [*] --> Idle
+  Idle --> Accept_Order
+  Accept_Order --> Order_Processing
+  Idle --> Reject_Order
+  Reject_Order --> Order_Cancelled
+  Idle --> Manage_Inventory
+  Idle --> Generate_Report
+}
+
+' -------------- Admin ----------------
+state Admin_Active {
+  [*] --> Idle
+  Idle --> Manage_Users_Roles
+  Idle --> System_Backup_Recovery
+  Idle --> Generate_Report
+}
+
+' -------------- Application Server ----------------
+state Application_Server {
+  [*] --> Idle
+  Idle --> Notification_Reminder
+  Idle --> Doctor_Recommendation
+  Idle --> Emergency_Routing
+  Idle --> System_Backup
+}
+
+' ---------- Connections to Application Server ----------
+Patient_Active --> Application_Server
+Doctor_Active --> Application_Server
+Pharmacy_Active --> Application_Server
+Admin_Active --> Application_Server
+
+@enduml
